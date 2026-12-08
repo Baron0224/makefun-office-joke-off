@@ -33,6 +33,9 @@ def main():
             stream.write(text.encode("utf-8"))
         os.replace(tmp, TARGET)
         os.chmod(TARGET, 0o644)
+        with open(TARGET, "rb") as stream:
+            if stream.read() != text.encode("utf-8"):
+                raise SystemExit("written entry does not match joke text")
     except BaseException:
         if os.path.exists(tmp):
             os.unlink(tmp)
